@@ -1,0 +1,184 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Products - MyShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="styles.css"/>
+    <style>
+        .products .card {
+            height: 100%;
+            min-height: 360px;
+            display: flex; 
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .products .card-img-top {
+            height: 160px;
+            object-fit: contain;
+        }
+        .filter-column {
+            min-width: 220px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <a class="navbar-brand" href="index.html"><strong>Easy Buy!!!</strong></a>
+  <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div class="collapse navbar-collapse" id="navbarNav">
+    <ul class="navbar-nav ml-auto">
+      <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+      <li class="nav-item"><a class="nav-link" href="Products.html">Products</a></li>
+      <li class="nav-item"><a class="nav-link" href="Category.html">Categories</a></li>
+      <li class="nav-item"><a class="nav-link" href="Cart.html">Cart</a></li>
+      <li class="nav-item"><a class="nav-link" href="About.html">About Us</a></li>
+      <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+
+    <section class="products container my-5">
+        <h2 class="text-center mb-4">All Products</h2>
+        <div class="row">
+
+            <div class="col-md-3 filter-column">
+                <h4>Filter by Category</h4>
+                <ul class="list-group mb-4">
+                    <li class="list-group-item">Clothing</li>
+                    <li class="list-group-item">Electronics</li>
+                    <li class="list-group-item">Accessories</li>
+                </ul>
+                <h4 class="mt-4">Price Range</h4>
+                <input id="priceRange" type="range" min="100" max="2000" step="50" class="form-control-range" value="2000"/>
+                <div class="d-flex justify-content-between">
+                    <span>₹100</span>
+                    <span id="maxPriceLabel">₹2000</span>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <div id="productsGrid" class="row">
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center p-3">
+        &copy; 2025 MyShop. All rights reserved.
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
+    <script>
+
+    const products = [
+        {img: "assets/images/green shirt.jpeg", name: "Green Shirt", price: 499},
+        {img: "assets/images/jeans.jpeg", name: "Denim Jeans", price: 899},
+        {img: "assets/images/headphone.webp", name: "Wireless Headphones", price: 1499},
+        {img: "assets/images/gifts.jpg", name: "gifts", price: 299},
+        {img: "assets/images/watch.webp", name: "Smart Watch", price: 1599},
+        {img: "assets/images/powerbank.jpg", name: "Power bank", price: 1399},
+        {img: "assets/images/kurti.jpg", name: "Kurti", price: 350},
+        {img: "assets/images/chain.webp", name: "chain", price: 99},
+        {img: "assets/images/gaming.jpg", name: "Gaming laptop", price: 129999},
+        {img: "assets/images/belt.jpeg", name: "Leather Belt", price: 299},
+        {img: "assets/images/shoe.jpeg", name: "Shoe", price: 425},
+        {img: "assets/images/earbuds.webp", name: "Earbuds", price: 749}
+    ];
+
+
+    function renderProducts(maxPrice) {
+        let html = '';
+        for (const prod of products) {
+            if (prod.price <= maxPrice) {
+                html += `
+                <div class="col-md-4 mb-4">
+                    <div class="card text-center shadow">
+                        <img src="${prod.img}" class="card-img-top" alt="${prod.name}"/>
+                        <div class="card-body">
+                            <h5 class="card-title">${prod.name}</h5>
+                            <p class="card-text">₹${prod.price}</p>
+                            <a href="product_view.html" class="btn btn-primary">View Details</a>
+                        </div>
+                    </div>
+                </div>`;
+            }
+        }
+        $("#productsGrid").html(html);
+    }
+
+
+    $("#priceRange").on("input", function() {
+        const maxPrice = $(this).val();
+        $("#maxPriceLabel").text("₹" + maxPrice);
+        renderProducts(maxPrice);
+    });
+
+
+    $(function() {
+        renderProducts($("#priceRange").val());
+    });
+    </script>
+    <script>
+async function fetchProducts() {
+  try {
+    const res = await fetch('http://localhost:5000/api/products');
+    const products = await res.json(); // expects array of { name, price, image, category, description }
+    return products;
+  } catch (err) {
+    console.error('Failed to fetch products:', err);
+    // fallback to empty array or a minimal local list
+    return [];
+  }
+}
+
+function renderProductsList(products, maxPrice) {
+  let html = '';
+  for (const prod of products) {
+    // some DB entries may not have image paths — fallback to placeholder
+    const img = prod.image || 'assets/images/gifts.jpg';
+    if (prod.price <= maxPrice) {
+      html += `
+        <div class="col-md-4 mb-4">
+          <div class="card text-center shadow">
+            <img src="${img}" class="card-img-top" alt="${prod.name}"/>
+            <div class="card-body">
+              <h5 class="card-title">${prod.name}</h5>
+              <p class="card-text">₹${prod.price}</p>
+              <a href="product_view.html" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>`;
+    }
+  }
+  $("#productsGrid").html(html);
+}
+
+let allProducts = [];
+$(function() {
+  const maxPriceInput = $("#priceRange");
+  fetchProducts().then(products => {
+    allProducts = products;
+    const maxPrice = Number(maxPriceInput.val());
+    renderProductsList(allProducts, maxPrice);
+  });
+
+  maxPriceInput.on("input", function() {
+    const maxPrice = Number($(this).val());
+    $("#maxPriceLabel").text("₹" + maxPrice);
+    renderProductsList(allProducts, maxPrice);
+  });
+});
+</script>
+
+</body>
+</html>

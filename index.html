@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Commerce Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css">
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <link rel="stylesheet" href="styles.css"/>
+    <style>
+        .custom-carousel-img {
+            max-height: 300px;
+            width: 90%;
+            margin: 0 auto;
+            object-fit: contain;
+            display: block;
+        }
+        @media (max-width: 768px) {
+            .custom-carousel-img {
+                max-height: 180px;
+                width: 100%;
+            }
+        }
+        
+        .latest-products-row {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .latest-product-card {
+            width: 250px;
+            min-width: 220px;
+            height: 370px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .latest-product-card .card-img-top {
+            height: 160px;
+            object-fit: contain;
+        }
+        .latest-product-card .card-body {
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="#">Easy Buy!!!</a>
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
+                <li class="nav-item"><a class="nav-link" href="category.html">Categories</a></li>
+                <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+   
+    <div id="carouselExampleIndicators" class="carousel slide my-3" data-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
+            <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
+        </ol>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="assets/images/electronics.jpeg" class="d-block w-100 custom-carousel-img" alt="Slider 1">
+            </div>
+            <div class="carousel-item">
+                <img src="assets/images/mac.jpeg" class="d-block w-100 custom-carousel-img" alt="Slider 2">
+            </div>
+            <div class="carousel-item">
+                <img src="assets/images/headphone.webp" class="d-block w-100 custom-carousel-img" alt="Slider 3">
+            </div>
+        </div>
+        <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </a>
+        <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </a>
+    </div>
+
+    <section class="container my-5">
+        <h2 class="text-center">Shop by Category</h2>
+        <div class="row text-center">
+            <div class="col-md-4">
+                <a href="category.html">
+                    <img src="assets/images/cloths.jpg" class="img-fluid rounded mb-3" alt="Category 1">
+                    <h4>Clothing</h4>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="category.html">
+                    <img src="assets/images/electronics.jpeg" class="img-fluid rounded mb-3" alt="Category 2">
+                    <h4>Electronics</h4>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a href="category.html">
+                    <img src="assets/images/accessories.jpeg" class="img-fluid rounded mb-3" alt="Category 3">
+                    <h4>Accessories</h4>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container my-5">
+        <h2 class="text-center">Latest Products</h2>
+        <div class="latest-products-row">
+            <div class="card latest-product-card text-center">
+                <img src="assets/images/mac.jpeg" class="card-img-top" alt="Laptop Pro">
+                <div class="card-body">
+                    <h5 class="card-title">Laptop Pro</h5>
+                    <p class="card-text">₹99999</p>
+                    <a href="product_view.html" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+            <div class="card latest-product-card text-center">
+                <img src="assets/images/headphone.webp" class="card-img-top" alt="Wireless Headphones">
+                <div class="card-body">
+                    <h5 class="card-title">Wireless Headphones</h5>
+                    <p class="card-text">₹4999</p>
+                    <a href="product_view.html" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+            <div class="card latest-product-card text-center">
+                <img src="assets/images/watch.webp" class="card-img-top" alt="Smart Watch">
+                <div class="card-body">
+                    <h5 class="card-title">Smart Watch</h5>
+                    <p class="card-text">₹1999</p>
+                    <a href="product_view.html" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+            <div class="card latest-product-card text-center">
+                <img src="assets/images/tshirt.jpeg" class="card-img-top" alt="Smart Watch">
+                <div class="card-body">
+                    <h5 class="card-title">T-shirt</h5>
+                    <p class="card-text">₹199</p>
+                    <a href="product_view.html" class="btn btn-primary">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center p-3">
+        &copy; 2025 MyShop. All Rights Reserved.
+    </footer>
+
+    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="btn btn-primary" id="scrollTopBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+
+</html>
